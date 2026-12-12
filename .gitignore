@@ -1,0 +1,16 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.ipa
+*.p8
+*.p12
+*.mobileprovision
+.env*
+node_modules/
+fastlane/report.xml
+data/*.json
+!data/storefronts.json
+data/*.log

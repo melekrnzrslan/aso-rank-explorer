@@ -1,0 +1,10 @@
+{
+  "name": "aso-rank-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local App Store keyword rank explorer: every keyword, every storefront.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

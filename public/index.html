@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rank Explorer</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="window">
+    <aside class="side">
+      <div class="side-head">
+        <span>Uygulamalar</span>
+        <button id="addApp" class="icon" title="Uygulama ekle" aria-label="Uygulama ekle">+</button>
+      </div>
+      <ul id="apps" class="apps"></ul>
+      <p class="side-note">“Telefon (gerçek cihaz)” kaynağı iPhone’daki App Store’dan okunur ve telefonda gördüğün sırayla aynıdır (reklamlar sayılmadan). Diğer kaynaklar Apple’ın herkese açık servislerinden gelir ve tahminidir. Telefon ölçümü: terminalde <code>node phone-probe/run.mjs</code>.</p>
+    </aside>
+
+    <main class="main">
+      <header class="bar">
+        <button id="refresh" class="icon" title="Bu ülkeyi yeniden ölç" aria-label="Yeniden ölç">&#8635;</button>
+        <div class="seg" id="views" role="tablist" aria-label="Görünüm">
+          <button data-view="keywords" role="tab">Kelimeler</button>
+          <button data-view="matrix" role="tab">Tüm ülkeler</button>
+          <button data-view="found" role="tab">Bulunanlar</button>
+          <button data-view="traffic" role="tab">Trafik</button>
+        </div>
+        <label class="pick"><span>Ülke</span><select id="country"></select></label>
+        <label class="pick"><span>Kaynak</span><select id="source"></select></label>
+        <label class="pick" id="langPick" title="App Store sonuçları dile göre değişir. Telefonunun App Store dilini seç."><span>Dil</span><select id="lang"></select></label>
+        <span class="spacer"></span>
+        <button id="runAll" class="ghost">Tüm ülkeleri ölç</button>
+        <button id="csv" class="ghost">CSV</button>
+        <button id="addKw" class="primary">Kelime ekle +</button>
+      </header>
+
+      <div id="progress" class="progress" hidden>
+        <div class="progress-bar"><i id="progressFill"></i></div>
+        <span id="progressText"></span>
+        <button id="stop" class="ghost small">Durdur</button>
+      </div>
+
+      <section id="content" class="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="dlgApp">
+    <form method="dialog" id="formApp">
+      <h2>Uygulama ekle</h2>
+      <label>App Store bağlantısı ya da numarası
+        <input id="appInput" type="text" placeholder="https://apps.apple.com/us/app/…/id6673918941" autocomplete="off" required>
+      </label>
+      <label>Hangi ülkeden bakılsın
+        <select id="appCountry"></select>
+      </label>
+      <p id="appError" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Vazgeç</button>
+        <button type="submit" class="primary">Ekle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgKw">
+    <form method="dialog" id="formKw">
+      <h2>Kelime ekle</h2>
+      <label>Kelimeler (virgülle ya da satır satır)
+        <textarea id="kwInput" rows="6" placeholder="gluten free scanner&#10;celiac app&#10;is it gluten free" required></textarea>
+      </label>
+      <fieldset>
+        <legend>Nerede ölçülsün</legend>
+        <label class="radio"><input type="radio" name="scope" value="one" checked> Yalnızca seçili ülkede</label>
+        <label class="radio"><input type="radio" name="scope" value="all"> Tüm ülkelerde (Tüm ülkeler görünümündeki)</label>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Vazgeç</button>
+        <button type="submit" class="primary">Ekle ve ölç</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
